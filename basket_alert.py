@@ -610,12 +610,12 @@ def main():
     # Never infer a final from a game disappearing from the live feed.
     basket_telegram_outcomes.update(state, matches, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID)
     basket_telegram_outcomes.settle_q3(state, matches)
-    # Limit final-result lookups to recent alerts, avoiding perpetual API calls.
+    # Recover up to 30 days of pending alerts within the existing request budget.
     recent_pending = [
         r for r in list(state["telegram_alerts"].values()) + list(state.get("shadow_q3", {}).values())
         if not r.get("finalized") and
         (parse_time(r.get("created_at")) is not None) and
-        timedelta(0) <= now - parse_time(r["created_at"]) <= timedelta(days=7)
+        timedelta(0) <= now - parse_time(r["created_at"]) <= timedelta(days=30)
     ]
     local = now.astimezone(ZoneInfo("Europe/Rome"))
     slot = local.hour // 2
