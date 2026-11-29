@@ -245,7 +245,7 @@
     },
     "2026-11-29": {
       "api.sportstatsapi.com": {
-        "requests": 82,
+        "requests": 83,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -253,7 +253,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 11,
+        "requests": 12,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -269,12 +269,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 6,
+        "requests": 7,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 3,
-        "credit_charge_observations": 6,
-        "last_reported_remaining": 449
+        "reported_credits_charged": 4,
+        "credit_charge_observations": 7,
+        "last_reported_remaining": 448
       },
       "hoopsapi.com": {
         "requests": 1,
@@ -289,7 +289,7 @@
   "monthly": {
     "2026-11": {
       "api.sportstatsapi.com": {
-        "requests": 642,
+        "requests": 643,
         "http_errors": 28,
         "rate_limits": 14,
         "reported_credits_charged": 0,
@@ -297,15 +297,15 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 58,
+        "requests": 59,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 34,
-        "credit_charge_observations": 58,
-        "last_reported_remaining": 449
+        "reported_credits_charged": 35,
+        "credit_charge_observations": 59,
+        "last_reported_remaining": 448
       },
       "telegram": {
-        "requests": 56,
+        "requests": 57,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -855,7 +855,8 @@
     "46315961484",
     "46317857538",
     "46319707205",
-    "46321539950"
+    "46321539950",
+    "46323395500"
   ],
-  "updated_utc": "2026-11-29T23:07:28.332952+00:00"
+  "updated_utc": "2026-11-29T23:27:26.208440+00:00"
 }
