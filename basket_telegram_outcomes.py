@@ -19,10 +19,33 @@ def verified_final(match):
         return None
     return scores
 
+
+def _start(value):
+    from datetime import datetime, timezone
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else None
+    except (AttributeError, ValueError, TypeError):
+        return None
+
+def _fallback(record, matches):
+    # Require exact ordered teams, competition and scheduled instant.
+    start = _start(record.get("match_start"))
+    league = record.get("league")
+    teams = record.get("teams")
+    if not start or not league or not isinstance(teams, list) or len(teams) != 2 or not all(teams):
+        return None
+    candidates = [m for m in matches if isinstance(m, dict)
+                  and m.get("code") is not None
+                  and m.get("league_name") == league
+                  and _start(m.get("start_at")) == start
+                  and [(m.get(k) or {}).get("name") for k in ("home_team", "away_team")] == teams]
+    return candidates[0] if len(candidates) == 1 else None
+
 def update(state, matches, token, chat_id):
     by_code = {str(m["code"]): m for m in matches if isinstance(m, dict) and m.get("code") is not None}
     updated = 0
-    counts = dict(pending=0, missing_code=0, teams_mismatch=0, invalid_final=0, invalid_favorite=0, edit_failed=0)
+    counts = dict(pending=0, missing_code=0, fallback_matched=0, teams_mismatch=0, invalid_final=0, invalid_favorite=0, edit_failed=0)
     print("Diagnostica basket risultati ricevuti:", len(matches))
     for record in state.get("telegram_alerts", {}).values():
         if record.get("finalized") or not record.get("message_id"):
@@ -30,8 +53,11 @@ def update(state, matches, token, chat_id):
         counts["pending"] += 1
         match = by_code.get(str(record.get("game_code")))
         if not match:
-            counts["missing_code"] += 1
-            continue
+            match = _fallback(record, matches)
+            if match is None:
+                counts["missing_code"] += 1
+                continue
+            counts["fallback_matched"] += 1
         home = (match.get("home_team") or {}).get("name")
         away = (match.get("away_team") or {}).get("name")
         if [home, away] != record.get("teams"):

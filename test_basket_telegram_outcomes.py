@@ -98,3 +98,30 @@ class AlertQuarterTests(unittest.TestCase):
             self.assertFalse(alert_quarter_allowed(q))
         for q in (3, 4):
             self.assertTrue(alert_quarter_allowed(q))
+
+
+class FinalIdentityFallbackTests(unittest.TestCase):
+    def fixture(self):
+        s = state()
+        r = s["telegram_alerts"]["g1:Q3"]
+        r.update(match_start="2026-11-28T20:00:00Z", league="League")
+        m = game(80, 90)
+        m.update(code="different", start_at="2026-11-28T21:00:00+01:00", league_name="League")
+        return s, m
+
+    @patch("basket_telegram_outcomes.requests.post")
+    def test_strict_fallback(self, post):
+        s, m = self.fixture()
+        post.return_value.json.return_value = {"ok": True}
+        self.assertEqual(outcomes.update(s, [m], "token", "chat"), 1)
+        self.assertEqual(post.call_args.kwargs["data"]["message_id"], 123)
+
+    @patch("basket_telegram_outcomes.requests.post")
+    def test_reject_ambiguous_or_wrong_identity(self, post):
+        s, m = self.fixture()
+        for rows in ([m, dict(m, code="another")],
+                     [dict(m, league_name="Other")],
+                     [dict(m, start_at="2026-11-29T20:00:00Z")],
+                     [dict(m, status_code="live")]):
+            self.assertEqual(outcomes.update(s, rows, "token", "chat"), 0)
+        post.assert_not_called()
