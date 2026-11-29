@@ -245,7 +245,7 @@
     },
     "2026-11-29": {
       "api.sportstatsapi.com": {
-        "requests": 30,
+        "requests": 31,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -261,19 +261,27 @@
         "last_reported_remaining": null
       },
       "moviodds.com": {
-        "requests": 2,
+        "requests": 3,
         "http_errors": 1,
         "rate_limits": 0,
         "reported_credits_charged": 0,
         "credit_charge_observations": 0,
         "last_reported_remaining": null
+      },
+      "api.the-odds-api.com": {
+        "requests": 4,
+        "http_errors": 0,
+        "rate_limits": 0,
+        "reported_credits_charged": 2,
+        "credit_charge_observations": 4,
+        "last_reported_remaining": 450
       }
     }
   },
   "monthly": {
     "2026-11": {
       "api.sportstatsapi.com": {
-        "requests": 590,
+        "requests": 591,
         "http_errors": 28,
         "rate_limits": 14,
         "reported_credits_charged": 0,
@@ -281,12 +289,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 52,
+        "requests": 56,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 31,
-        "credit_charge_observations": 52,
-        "last_reported_remaining": 452
+        "reported_credits_charged": 33,
+        "credit_charge_observations": 56,
+        "last_reported_remaining": 450
       },
       "telegram": {
         "requests": 52,
@@ -305,7 +313,7 @@
         "last_reported_remaining": null
       },
       "moviodds.com": {
-        "requests": 13,
+        "requests": 14,
         "http_errors": 1,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -795,7 +803,8 @@
     "46238060689",
     "46239573372",
     "46241083681",
-    "46242666307"
+    "46242666307",
+    "46244241150"
   ],
-  "updated_utc": "2026-11-29T08:27:23.392143+00:00"
+  "updated_utc": "2026-11-29T08:47:25.277301+00:00"
 }
