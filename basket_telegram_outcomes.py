@@ -117,8 +117,19 @@ def report(state):
         for r in rows:
             groups.setdefault(str(r.get(key) if r.get(key) is not None else "unknown"), []).append(r)
         return {k:summarize(v) for k,v in groups.items()}
+    from zoneinfo import ZoneInfo
+    days = {}
+    for row in rows:
+        stamp = _start(row.get("created_at"))
+        day = stamp.astimezone(ZoneInfo("Europe/Rome")).date().isoformat() if stamp else "unknown"
+        days.setdefault(day, []).append(row)
+    dated = sorted(k for k in days if k != "unknown")
     return dict(total=summarize(rows), by_league=grouped("league"), by_quarter=grouped("quarter"),
-                by_deficit=grouped("deficit"), by_favorite_odds=grouped("favorite_odds"))
+                by_deficit=grouped("deficit"), by_favorite_odds=grouped("favorite_odds"),
+                period=dict(first_date=dated[0] if dated else None, last_date=dated[-1] if dated else None,
+                            dated_alerts=sum(len(days[k]) for k in dated), undated_alerts=len(days.get("unknown", [])),
+                            timezone="Europe/Rome"),
+                by_date={k:summarize(days[k]) for k in sorted(days)})
 
 
 def q3_score(match):
