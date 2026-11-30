@@ -617,39 +617,26 @@ def main():
         (parse_time(r.get("created_at")) is not None) and
         timedelta(0) <= now - parse_time(r["created_at"]) <= timedelta(days=30)
     ]
-    local = now.astimezone(ZoneInfo("Europe/Rome"))
-    slot = local.hour // 2
-    slot_key = f"{local.date().isoformat()}:{slot}"
-    # Reserve one live request for every remaining 20-minute UTC slot.
+    # One targeted lookup per eligible cycle, retaining the existing daily reserve.
     remaining_live = 71 - (now.hour * 3 + now.minute // 20)
-    if recent_pending and budget["requests"] + remaining_live < 90 and state.get("finished_slot") != slot_key and reserve():
-        state["finished_slot"] = slot_key
-        save_state(state)
-        dates = recovery_dates(recent_pending, parse_time)
-        day, offset = basket_recovery.next_page(state, dates)
-        state["finished_page"] = {"day": day, "offset": offset}
+    code = basket_recovery.target(state, recent_pending)
+    slot_key = now.strftime("%Y-%m-%d:") + str(now.hour * 3 + now.minute // 20)
+    if code and budget["requests"] + remaining_live < 90 and state.get("target_slot") != slot_key and reserve():
+        state["target_slot"] = slot_key
+        state.setdefault("target_attempts", {})[code] = now.isoformat()
         save_state(state)
         try:
             response = requests.get(
-                "https://api.sportstatsapi.com/api/v1/basketball/matches",
+                "https://api.sportstatsapi.com/api/v1/basketball/matches/" + code,
                 headers={"Authorization": f"Bearer {SPORTSTATS_API_KEY}"},
-                # Do not assume the provider accepts FT as a query filter.
-                # Final status is verified locally before any Telegram edit.
-                params={"date": day, "limit": 100, "offset": offset},
                 timeout=25,
             )
-            print("SPORTSTATS FINISHED HTTP:", response.status_code)
+            print("SPORTSTATS targeted HTTP:", response.status_code)
             response.raise_for_status()
-            payload = response.json()
-            if not payload.get("success") or not isinstance(payload.get("data"), list):
-                raise ValueError("Invalid SportStats recovery payload")
-            finished = payload["data"]
-            if isinstance(finished, list):
-                print("SPORTSTATS final recovery:", day, "offset:", offset, "rows:", len(finished))
-                print("SPORTSTATS recovery statuses:", sorted({str(m.get("status_code")) for m in finished if isinstance(m, dict)}))
-                basket_telegram_outcomes.update(state, finished, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID)
-                basket_telegram_outcomes.settle_q3(state, finished)
-                basket_recovery.advance(state, dates, day, offset, finished, recent_pending)
+            finished = basket_recovery.target_rows(response.json(), code)
+            print("SPORTSTATS targeted rows:", len(finished))
+            basket_telegram_outcomes.update(state, finished, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID)
+            basket_telegram_outcomes.settle_q3(state, finished)
         except (requests.RequestException, ValueError, TypeError) as exc:
             block_on_limit(exc)
             print("Risultati basket conclusi non disponibili:", type(exc).__name__)

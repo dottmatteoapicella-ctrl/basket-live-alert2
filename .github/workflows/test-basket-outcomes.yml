@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'basket_alert.py'
+      - 'basket_recovery.py'
+      - 'test_basket_targeted_recovery.py'
       - 'basket_state_crypto.py'
       - 'test_basket_state_crypto.py'
       - 'basket_coverage.py'
@@ -23,4 +25,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests cryptography
-      - run: python -m unittest -v test_basket_telegram_outcomes test_basket_team_aliases test_basket_moviodds test_basket_coverage test_basket_state_crypto
+      - run: python -m unittest -v test_basket_telegram_outcomes test_basket_team_aliases test_basket_moviodds test_basket_coverage test_basket_state_crypto test_basket_targeted_recovery
