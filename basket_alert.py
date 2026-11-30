@@ -633,15 +633,20 @@ def main():
             response = requests.get(
                 "https://api.sportstatsapi.com/api/v1/basketball/matches",
                 headers={"Authorization": f"Bearer {SPORTSTATS_API_KEY}"},
-                params={"date": day, "status": "FT", "limit": 100, "offset": offset},
+                # Do not assume the provider accepts FT as a query filter.
+                # Final status is verified locally before any Telegram edit.
+                params={"date": day, "limit": 100, "offset": offset},
                 timeout=25,
             )
             print("SPORTSTATS FINISHED HTTP:", response.status_code)
             response.raise_for_status()
             payload = response.json()
-            finished = payload.get("data", []) if payload.get("success") else []
+            if not payload.get("success") or not isinstance(payload.get("data"), list):
+                raise ValueError("Invalid SportStats recovery payload")
+            finished = payload["data"]
             if isinstance(finished, list):
                 print("SPORTSTATS final recovery:", day, "offset:", offset, "rows:", len(finished))
+                print("SPORTSTATS recovery statuses:", sorted({str(m.get("status_code")) for m in finished if isinstance(m, dict)}))
                 basket_telegram_outcomes.update(state, finished, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID)
                 basket_telegram_outcomes.settle_q3(state, finished)
                 basket_recovery.advance(state, dates, day, offset, finished, recent_pending)
