@@ -329,7 +329,7 @@
     },
     "2026-12-01": {
       "api.sportstatsapi.com": {
-        "requests": 47,
+        "requests": 49,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -345,7 +345,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 17,
+        "requests": 18,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -353,12 +353,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 4,
+        "requests": 5,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 3,
-        "credit_charge_observations": 4,
-        "last_reported_remaining": 497
+        "reported_credits_charged": 4,
+        "credit_charge_observations": 5,
+        "last_reported_remaining": 496
       }
     }
   },
@@ -407,7 +407,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 47,
+        "requests": 49,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -423,7 +423,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 17,
+        "requests": 18,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -431,12 +431,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 4,
+        "requests": 5,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 3,
-        "credit_charge_observations": 4,
-        "last_reported_remaining": 497
+        "reported_credits_charged": 4,
+        "credit_charge_observations": 5,
+        "last_reported_remaining": 496
       }
     }
   },
@@ -1075,7 +1075,8 @@
     "46630041431",
     "46633323207",
     "46636561492",
-    "46639787096"
+    "46639787096",
+    "46642990661"
   ],
-  "updated_utc": "2026-12-01T11:47:27.829557+00:00"
+  "updated_utc": "2026-12-01T12:07:30.207022+00:00"
 }
