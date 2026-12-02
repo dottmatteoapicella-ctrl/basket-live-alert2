@@ -371,7 +371,7 @@
     },
     "2026-12-02": {
       "moviodds.com": {
-        "requests": 4,
+        "requests": 5,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -379,7 +379,7 @@
         "last_reported_remaining": null
       },
       "api.sportstatsapi.com": {
-        "requests": 53,
+        "requests": 54,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -387,12 +387,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 5,
+        "requests": 6,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 4,
-        "credit_charge_observations": 5,
-        "last_reported_remaining": 492
+        "reported_credits_charged": 5,
+        "credit_charge_observations": 6,
+        "last_reported_remaining": 491
       },
       "telegram": {
         "requests": 18,
@@ -449,7 +449,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 143,
+        "requests": 144,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -457,7 +457,7 @@
         "last_reported_remaining": null
       },
       "moviodds.com": {
-        "requests": 11,
+        "requests": 12,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -473,12 +473,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 11,
+        "requests": 12,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 8,
-        "credit_charge_observations": 11,
-        "last_reported_remaining": 492
+        "reported_credits_charged": 9,
+        "credit_charge_observations": 12,
+        "last_reported_remaining": 491
       },
       "hoopsapi.com": {
         "requests": 1,
@@ -1199,7 +1199,8 @@
     "46871338591",
     "46874627067",
     "46877909860",
-    "46881231140"
+    "46881231140",
+    "46884612104"
   ],
-  "updated_utc": "2026-12-02T12:27:28.864537+00:00"
+  "updated_utc": "2026-12-02T12:47:31.830416+00:00"
 }
