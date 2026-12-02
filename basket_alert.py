@@ -7,6 +7,7 @@ import math
 import os
 import re
 import unicodedata
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -257,6 +258,7 @@ HOOPS_LEAGUES = {
     "France - LNB": ("hoops_france_lnb", ("betclic elite", "france: lnb")),
     "Europe - Eurocup": ("hoops_eurocup", ("eurocup", "euro cup")),
 }
+HOOPS_BOOKMAKERS = ("pinnacle", "1xbet", "cloudbet", "betway", "fanduel", "smarkets", "unibet")
 
 
 def update_hoops(state, now):
@@ -323,7 +325,7 @@ def update_hoops(state, now):
 
 
 def store_hoops_games(state, now, competition, sport, games):
-    count = 0
+    by_bookmaker = Counter()
     for game in games:
         if not isinstance(game, dict) or game.get("competition") != competition:
             continue
@@ -332,12 +334,14 @@ def store_hoops_games(state, now, competition, sport, games):
         if not start or start <= now + timedelta(minutes=5) or not isinstance(home, str) or not isinstance(away, str) or not home or not away:
             continue
         providers = game.get("providers") or {}
-        for book in ("pinnacle", "1xbet", "cloudbet"):
+        full_game = (game.get("periods") or {}).get("ft") or {}
+        for book in HOOPS_BOOKMAKERS:
             entry = providers.get(book) or {}
             captured = parse_time(entry.get("captured_at"))
             if not captured or captured >= start or captured > now:
                 continue
-            market = entry.get("moneyline") or {}
+            # HoopsAPI supplies the timestamp in providers and the markets in periods.ft.
+            market = (full_game.get(book) or {}).get("moneyline") or entry.get("moneyline") or {}
             try:
                 h, a = float(market["home"]), float(market["away"])
             except (KeyError, ValueError, TypeError):
@@ -350,10 +354,11 @@ def store_hoops_games(state, now, competition, sport, games):
                 "prices": {"home": h, "away": a}, "captured_at": now.isoformat(),
                 "source": "hoopsapi", "bookmaker": book,
             }
-            count += 1
+            by_bookmaker[book] += 1
             break
     save_state(state)
-    print("HoopsAPI pre-match:", competition, count)
+    print("HoopsAPI pre-match:", competition, sum(by_bookmaker.values()),
+          "per bookmaker:", json.dumps(by_bookmaker, sort_keys=True))
 
 
 def fetch_live():
@@ -462,9 +467,9 @@ def find_prematch_favorite(match, state):
         return basket_moviodds.favorite(match,state,parse_time,normalize)
     candidates.sort(key=lambda pair: (pair[0], pair[1]))
     # Evita di attribuire quote a un'altra partita con nomi simili.
-    if len(candidates) > 1 and candidates[0][:2] == candidates[1][:2] and candidates[0][2] != candidates[1][2]:
-        return None
     best = candidates[0]
+    if any(candidate[:2] == best[:2] and candidate[2] != best[2] for candidate in candidates[1:]):
+        return None
     prices = best[3]
     if isinstance(prices, dict) and best[4]:
         prices = {"home": prices.get("away"), "away": prices.get("home")}
@@ -547,7 +552,9 @@ def current_quarter(match):
         if value is None or isinstance(value, bool):
             continue
         label = str(value).strip().lower()
-        if label in ("halftime", "half time", "finished", "final", "ot", "overtime"):
+        if label in ("halftime", "half time", "intermission", "finished", "final"):
+            return None
+        if re.fullmatch(r"(?:ot|overtime)[ _-]*\d*|\d+(?:st|nd|rd|th)?[ _-]*(?:ot|overtime)", label):
             return None
         if label in ("1", "2", "3", "4"):
             found.add(int(label))
@@ -644,6 +651,7 @@ def main():
     save_state(state)
     sent = 0
     skipped_stale = 0
+    stale_reasons = Counter()
     with_favorite = 0
     skipped_period = 0
     missing_period_examples = []
@@ -651,14 +659,22 @@ def main():
     skipped_incomplete = 0
     missing_favorite_examples = []
     missing_favorite_reasons = {}
+    alert_status = Counter()
 
     for match in matches:
-        gid="sportstats:"+str(match.get("code"))
-        basket_coverage.observe(state,match,now,current_quarter(match) if match.get("status_code")=="live" else None,state["favorites"].get(gid),state.get("favorite_sources",{}).get(gid),check_shadow=False)
         if match.get("status_code") != "live":
             continue
-        if (match.get("freshness") or {}).get("stale") is True:
+        game_code = match.get("code")
+        game_id = f"sportstats:{game_code}"
+        quarter = current_quarter(match)
+        basket_coverage.observe(
+            state, match, now, quarter, state["favorites"].get(game_id),
+            state.get("favorite_sources", {}).get(game_id), check_shadow=False,
+        )
+        freshness = match.get("freshness") or {}
+        if freshness.get("stale") is True:
             skipped_stale += 1
+            stale_reasons[freshness.get("stale_reason") or "non_specificato"] += 1
             continue
         home_data = match.get("home_team") or {}
         away_data = match.get("away_team") or {}
@@ -666,14 +682,9 @@ def main():
         away = away_data.get("name", "")
         home_score = home_data.get("score")
         away_score = away_data.get("score")
-        if not home or not away or home_score is None or away_score is None:
+        if not home or not away or home_score is None or away_score is None or not game_code:
             skipped_incomplete += 1
             continue
-        game_code = match.get("code")
-        if not game_code:
-            continue
-        game_id = f"sportstats:{game_code}"
-        quarter = current_quarter(match)
         if quarter is None:
             skipped_period += 1
             if len(missing_period_examples) < 8:
@@ -685,6 +696,10 @@ def main():
                     "status_code": match.get("status_code"),
                     "live_period": live_data.get("period") if isinstance(live_data, dict) else None,
                     "live_keys": sorted(live_data.keys()) if isinstance(live_data, dict) else [],
+                    "current_quarter": match.get("current_quarter"),
+                    "current_period": match.get("current_period"),
+                    "quarter": match.get("quarter"),
+                    "timer": match.get("timer"),
                 })
             continue
         alert_id = f"{game_id}:Q{quarter}"
@@ -695,6 +710,7 @@ def main():
                 shadow_favorite = shadow_match["favorite"] if shadow_match else None
             basket_telegram_outcomes.observe_q3(state, match, quarter, shadow_favorite, now)
         if alert_id in state["alerts"]:
+            alert_status["gia_inviato"] += 1
             continue
 
         favorite = state["favorites"].get(game_id)
@@ -730,12 +746,15 @@ def main():
             home_score = int(home_score)
             away_score = int(away_score)
         except (ValueError, TypeError):
+            alert_status["punteggio_non_valido"] += 1
             continue
         losing = ((favorite == "home" and home_score < away_score) or
                   (favorite == "away" and away_score < home_score))
         if not losing:
+            alert_status["favorita_non_in_svantaggio"] += 1
             continue
         if not basket_telegram_outcomes.alert_quarter_allowed(quarter):
+            alert_status["quarto_non_abilitato"] += 1
             continue
 
         favorite_name = home if favorite == "home" else away
@@ -763,9 +782,11 @@ def main():
         try:
             message_id = send_telegram(message)
         except (requests.RequestException, ValueError, RuntimeError) as exc:
+            alert_status["invio_non_confermato"] += 1
             print("BASKET_DELIVERY_UNCONFIRMED:", alert_id, type(exc).__name__)
             continue
         if not isinstance(message_id, int) or isinstance(message_id, bool) or message_id <= 0:
+            alert_status["invio_non_confermato"] += 1
             print("BASKET_DELIVERY_UNCONFIRMED:", alert_id, "missing_message_id")
             continue
         if message_id is not None:
@@ -799,6 +820,8 @@ def main():
     print("Esempi partite senza favorita:", json.dumps(missing_favorite_examples, ensure_ascii=False))
     print("Scartate con dati incompleti:", skipped_incomplete)
     print("Live ignorate per dati stale:", skipped_stale)
+    print("BASKET_LIVE_STALE_REASONS:", json.dumps(stale_reasons, sort_keys=True))
+    print("BASKET_LIVE_ALERT_STATUS:", json.dumps(alert_status, sort_keys=True))
     print("Nuovi alert:", sent)
     print("BASKET_SHADOW_Q3:", json.dumps(basket_telegram_outcomes.shadow_report(state)))
     print("BASKET_OUTCOME_REPORT:", json.dumps(basket_telegram_outcomes.report(state), ensure_ascii=False))
