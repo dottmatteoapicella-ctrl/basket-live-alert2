@@ -14,6 +14,8 @@ on:
       - 'test_basket_team_aliases.py'
       - 'basket_telegram_outcomes.py'
       - 'test_basket_telegram_outcomes.py'
+      - 'channel_period_report.py'
+      - 'test_channel_period_report.py'
       - '.github/workflows/test-basket-outcomes.yml'
   workflow_dispatch:
 jobs:
@@ -25,4 +27,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests cryptography
-      - run: python -m unittest -v test_basket_telegram_outcomes test_basket_team_aliases test_basket_moviodds test_basket_coverage test_basket_state_crypto test_basket_targeted_recovery
+      - run: python -m unittest -v test_basket_telegram_outcomes test_basket_team_aliases test_basket_moviodds test_basket_coverage test_basket_state_crypto test_basket_targeted_recovery test_channel_period_report
