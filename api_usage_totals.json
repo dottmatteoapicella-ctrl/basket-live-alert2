@@ -413,7 +413,7 @@
     },
     "2026-12-03": {
       "api.sportstatsapi.com": {
-        "requests": 26,
+        "requests": 28,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -421,7 +421,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 19,
+        "requests": 21,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -491,7 +491,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 203,
+        "requests": 205,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -507,7 +507,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 68,
+        "requests": 70,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -1289,7 +1289,8 @@
     "47027756833",
     "47030296313",
     "47032824991",
-    "47035357159"
+    "47035357159",
+    "47037795681"
   ],
-  "updated_utc": "2026-12-03T04:27:41.802529+00:00"
+  "updated_utc": "2026-12-03T04:47:32.964751+00:00"
 }
