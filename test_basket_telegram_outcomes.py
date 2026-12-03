@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 import basket_telegram_outcomes as outcomes
+import telegram_channel
 
 def game(home_score, away_score, status="finished"):
     return {"code":"g1","status_code":status,"home_team":{"name":"A","score":home_score},
@@ -11,6 +12,29 @@ def state(favorite="home"):
             "text":"Original alert","teams":["A","B"],"favorite":favorite,"finalized":False}}}
 
 class Tests(unittest.TestCase):
+    @patch.dict("os.environ", {"TELEGRAM_CHANNEL_ID": "channel"})
+    @patch("basket_telegram_outcomes.requests.post")
+    def test_channel_edit_retry_does_not_repeat_the_existing_chat_edit(self, post):
+        original = Mock(status_code=200)
+        original.json.return_value = {"ok": True}
+        failed = Mock(status_code=200)
+        failed.json.return_value = {"ok": False}
+        post.side_effect = [original, failed, original]
+        s = state()
+        alert = s["telegram_alerts"]["g1:Q3"]
+        send = Mock(return_value=456)
+        self.assertTrue(telegram_channel.publish(alert, "chat", send))
+        send.assert_called_once_with("channel", "Original alert")
+        self.assertEqual(outcomes.update(s, [game(80, 90)], "token", "chat"), 1)
+        self.assertTrue(alert["finalized"])
+        self.assertIn("channel_final_text", alert)
+        self.assertEqual(outcomes.update(s, [], "token", "chat"), 0)
+        edits = [call.kwargs["data"] for call in post.call_args_list]
+        self.assertEqual([(edit["chat_id"], edit["message_id"]) for edit in edits],
+                         [("chat", 123), ("channel", 456), ("channel", 456)])
+        self.assertTrue(all(edit["text"] == edits[0]["text"] for edit in edits))
+        self.assertNotIn("channel_final_text", alert)
+
     def test_no_final_live(self):
         self.assertIsNone(outcomes.verified_final(game(60,70,"live")))
     def test_no_final_stale(self):

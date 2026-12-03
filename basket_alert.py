@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import requests
 import api_monitor
 import basket_telegram_outcomes
+import telegram_channel
 api_monitor.install()
 
 SPORTSTATS_API_KEY = os.environ["SPORTSTATS_API_KEY"]
@@ -565,10 +566,10 @@ def current_quarter(match):
     return next(iter(found)) if len(found) == 1 else None
 
 
-def send_telegram(message):
+def send_telegram(message, chat_id=TELEGRAM_CHAT_ID):
     response = requests.post(
         f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-        data={"chat_id": TELEGRAM_CHAT_ID, "text": message},
+        data={"chat_id": chat_id, "text": message},
         timeout=25,
     )
     response.raise_for_status()
@@ -828,6 +829,10 @@ def main():
             }
         state["alerts"].append(alert_id)
         save_state(state)
+        if telegram_channel.publish(
+            state["telegram_alerts"][alert_id], TELEGRAM_CHAT_ID, lambda channel, text: send_telegram(text, channel),
+        ):
+            save_state(state)
         sent += 1
         print("ALERT INVIATO:", alert_id)
 
