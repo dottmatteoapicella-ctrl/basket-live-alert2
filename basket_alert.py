@@ -585,8 +585,9 @@ def main():
     update_odds(state, now)
     update_hoops(state, now)
     movi_enabled = os.environ.get("MOVIODDS_BASKET_ENABLED")=="true"
+    movi_key = os.environ.get("MOVIODDS_API_KEY", "")
     print("BASKET_MOVIODDS_STATUS:", json.dumps({"enabled":movi_enabled,"key_configured":bool(os.environ.get("MOVIODDS_API_KEY")),"cached":len(state.get("moviodds_games",{}))}))
-    basket_moviodds.refresh(state,now,parse_time,normalize,os.environ.get("MOVIODDS_API_KEY",""),movi_enabled,save_state)
+    basket_moviodds.refresh(state,now,parse_time,normalize,movi_key,movi_enabled,save_state)
     save_state(state)
 
     budget = state.setdefault("sportstats_budget", {})
@@ -660,6 +661,8 @@ def main():
     missing_favorite_examples = []
     missing_favorite_reasons = {}
     alert_status = Counter()
+    live_odds_status = Counter()
+    live_board = None
 
     for match in matches:
         if match.get("status_code") != "live":
@@ -758,6 +761,22 @@ def main():
             continue
 
         favorite_name = home if favorite == "home" else away
+        underdog = "away" if favorite == "home" else "home"
+        underdog_name = away if underdog == "away" else home
+        if live_board is None:
+            live_board = basket_moviodds.fetch_live_board(state, utc_now(), movi_key, movi_enabled, save_state)
+        live_quote = basket_moviodds.live_price(
+            live_board, match, (home_score, away_score), underdog, utc_now(), parse_time, normalize, team_key,
+        )
+        live_text = "📊 Quota live sfavorita: non disponibile\n"
+        live_record = {}
+        if live_quote is not None:
+            live_odds, observed_at = live_quote
+            local = observed_at.astimezone(ZoneInfo("Europe/Rome"))
+            live_text = f"📊 Quota live sfavorita: {underdog_name} {live_odds:.2f} (bet365, ore {local:%H:%M:%S})\n"
+            live_record = {"underdog_live_odds": live_odds, "live_odds_observed_at": observed_at.isoformat(),
+                           "live_odds_provider": "moviodds"}
+        live_odds_status["matched" if live_quote is not None else "unavailable"] += 1
         odds_text = ""
         if isinstance(prices, dict):
             try:
@@ -776,6 +795,7 @@ def main():
             f"⏱ Periodo: {quarter}° quarto\n\n"
             f"⭐ Favorita pre-match: {favorite_name}\n"
             f"{odds_text}"
+            f"{live_text}"
             f"📉 Svantaggio: {abs(home_score - away_score)} punti\n\n"
             "Dati: Stadiro / SportStatsAPI (sportstatsapi.com)"
         )
@@ -804,6 +824,7 @@ def main():
                 "deficit": abs(home_score - away_score),
                 "provider": state.get("favorite_sources",{}).get(game_id,"unknown"),
                 "favorite_odds": prices.get(favorite) if isinstance(prices, dict) else None,
+                **live_record,
             }
         state["alerts"].append(alert_id)
         save_state(state)
@@ -822,6 +843,7 @@ def main():
     print("Live ignorate per dati stale:", skipped_stale)
     print("BASKET_LIVE_STALE_REASONS:", json.dumps(stale_reasons, sort_keys=True))
     print("BASKET_LIVE_ALERT_STATUS:", json.dumps(alert_status, sort_keys=True))
+    print("BASKET_LIVE_ODDS_STATUS:", json.dumps(live_odds_status, sort_keys=True))
     print("Nuovi alert:", sent)
     print("BASKET_SHADOW_Q3:", json.dumps(basket_telegram_outcomes.shadow_report(state)))
     print("BASKET_OUTCOME_REPORT:", json.dumps(basket_telegram_outcomes.report(state), ensure_ascii=False))
