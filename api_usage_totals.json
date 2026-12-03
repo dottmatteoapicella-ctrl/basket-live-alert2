@@ -413,7 +413,7 @@
     },
     "2026-12-03": {
       "api.sportstatsapi.com": {
-        "requests": 66,
+        "requests": 67,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -491,7 +491,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 243,
+        "requests": 244,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -1323,7 +1323,8 @@
     "47130690524",
     "47134687390",
     "47138715795",
-    "47142734715"
+    "47142734715",
+    "47146767649"
   ],
-  "updated_utc": "2026-12-03T15:47:43.427454+00:00"
+  "updated_utc": "2026-12-03T16:07:35.795825+00:00"
 }
