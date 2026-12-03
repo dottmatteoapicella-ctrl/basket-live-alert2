@@ -1,6 +1,8 @@
 """Update original basket Telegram alerts only after a verified final score."""
 import requests
 
+import telegram_channel
+
 FINISHED = {"finished", "completed", "complete", "final", "ft", "ended", "full_time", "full-time"}
 
 def verified_final(match):
@@ -95,7 +97,9 @@ def update(state, matches, token, chat_id):
         record["final_score"] = scores
         from datetime import datetime, timezone
         record["verified_at"] = datetime.now(timezone.utc).isoformat()
+        telegram_channel.queue_final(record, body)
         updated += 1
+    telegram_channel.sync_finals(state, token, chat_id)
     for key, value in counts.items():
         print("Diagnostica basket", key + ":", value)
     print("Alert basket aggiornati con finale:", updated)
