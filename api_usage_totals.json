@@ -455,7 +455,7 @@
     },
     "2026-12-04": {
       "api.sportstatsapi.com": {
-        "requests": 48,
+        "requests": 49,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -471,15 +471,15 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 5,
+        "requests": 6,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 4,
-        "credit_charge_observations": 5,
-        "last_reported_remaining": 482
+        "reported_credits_charged": 5,
+        "credit_charge_observations": 6,
+        "last_reported_remaining": 481
       },
       "moviodds.com": {
-        "requests": 5,
+        "requests": 6,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -533,7 +533,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 315,
+        "requests": 316,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -541,7 +541,7 @@
         "last_reported_remaining": null
       },
       "moviodds.com": {
-        "requests": 33,
+        "requests": 34,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -557,12 +557,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 25,
+        "requests": 26,
         "http_errors": 0,
         "rate_limits": 0,
-        "reported_credits_charged": 18,
-        "credit_charge_observations": 25,
-        "last_reported_remaining": 482
+        "reported_credits_charged": 19,
+        "credit_charge_observations": 26,
+        "last_reported_remaining": 481
       },
       "hoopsapi.com": {
         "requests": 3,
@@ -1428,7 +1428,8 @@
     "47328311258",
     "47331293420",
     "47334371013",
-    "47337486617"
+    "47337486617",
+    "47340639357"
   ],
-  "updated_utc": "2026-12-04T12:47:28.583585+00:00"
+  "updated_utc": "2026-12-04T13:07:39.885271+00:00"
 }
