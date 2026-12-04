@@ -455,7 +455,7 @@
     },
     "2026-12-04": {
       "api.sportstatsapi.com": {
-        "requests": 59,
+        "requests": 61,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -463,7 +463,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 24,
+        "requests": 26,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -471,15 +471,23 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 6,
+        "requests": 7,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 5,
-        "credit_charge_observations": 6,
-        "last_reported_remaining": 481
+        "credit_charge_observations": 7,
+        "last_reported_remaining": 480
       },
       "moviodds.com": {
         "requests": 8,
+        "http_errors": 0,
+        "rate_limits": 0,
+        "reported_credits_charged": 0,
+        "credit_charge_observations": 0,
+        "last_reported_remaining": null
+      },
+      "hoopsapi.com": {
+        "requests": 1,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -533,7 +541,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 326,
+        "requests": 328,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -549,7 +557,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 114,
+        "requests": 116,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -557,15 +565,15 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 26,
+        "requests": 27,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 19,
-        "credit_charge_observations": 26,
-        "last_reported_remaining": 481
+        "credit_charge_observations": 27,
+        "last_reported_remaining": 480
       },
       "hoopsapi.com": {
-        "requests": 3,
+        "requests": 4,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -1439,7 +1447,8 @@
     "47364983354",
     "47368649810",
     "47372362540",
-    "47376091165"
+    "47376091165",
+    "47379843635"
   ],
-  "updated_utc": "2026-12-04T16:27:36.010101+00:00"
+  "updated_utc": "2026-12-04T16:47:43.069139+00:00"
 }
