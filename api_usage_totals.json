@@ -497,12 +497,20 @@
     },
     "2026-12-05": {
       "api.sportstatsapi.com": {
-        "requests": 8,
+        "requests": 10,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
         "credit_charge_observations": 0,
         "last_reported_remaining": null
+      },
+      "api.the-odds-api.com": {
+        "requests": 1,
+        "http_errors": 0,
+        "rate_limits": 0,
+        "reported_credits_charged": 0,
+        "credit_charge_observations": 1,
+        "last_reported_remaining": 479
       }
     }
   },
@@ -551,7 +559,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 365,
+        "requests": 367,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -575,12 +583,12 @@
         "last_reported_remaining": null
       },
       "api.the-odds-api.com": {
-        "requests": 27,
+        "requests": 28,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 19,
-        "credit_charge_observations": 27,
-        "last_reported_remaining": 480
+        "credit_charge_observations": 28,
+        "last_reported_remaining": 479
       },
       "hoopsapi.com": {
         "requests": 4,
@@ -1483,7 +1491,8 @@
     "47452009093",
     "47454465812",
     "47456880412",
-    "47459205763"
+    "47459205763",
+    "47461430820"
   ],
-  "updated_utc": "2026-12-05T01:07:28.344924+00:00"
+  "updated_utc": "2026-12-05T01:27:28.653126+00:00"
 }
