@@ -497,7 +497,7 @@
     },
     "2026-12-05": {
       "api.sportstatsapi.com": {
-        "requests": 65,
+        "requests": 66,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -513,7 +513,7 @@
         "last_reported_remaining": 476
       },
       "moviodds.com": {
-        "requests": 10,
+        "requests": 11,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -521,7 +521,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 12,
+        "requests": 14,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -575,7 +575,7 @@
     },
     "2026-12": {
       "api.sportstatsapi.com": {
-        "requests": 422,
+        "requests": 423,
         "http_errors": 25,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -583,7 +583,7 @@
         "last_reported_remaining": null
       },
       "moviodds.com": {
-        "requests": 53,
+        "requests": 54,
         "http_errors": 1,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -591,7 +591,7 @@
         "last_reported_remaining": null
       },
       "telegram": {
-        "requests": 148,
+        "requests": 150,
         "http_errors": 0,
         "rate_limits": 0,
         "reported_credits_charged": 0,
@@ -1550,7 +1550,8 @@
     "47530608592",
     "47532480005",
     "47534334083",
-    "47536281823"
+    "47536281823",
+    "47538198141"
   ],
-  "updated_utc": "2026-12-05T15:27:32.549000+00:00"
+  "updated_utc": "2026-12-05T15:47:29.216081+00:00"
 }
